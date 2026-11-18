@@ -7,10 +7,15 @@
   "vimeo": "",
   "x": "",
   "youtube": "",
-  "facebook": "",
-  "whatsapp": ""
+  "facebook": ""
  },
  "portfolio": [
+  {
+   "title": "Showreel",
+   "cat": "Video Editing",
+   "url": "images/showreel.jpg",
+   "video": "https://www.youtube.com/watch?v=BS3povOApTk"
+  },
   {
    "title": "Yogakulam",
    "cat": "Commercials & Ad Shoots",
@@ -18,24 +23,43 @@
    "video": "https://drive.google.com/file/d/1iJwoICyjboGRAOsR_Y8a7653NHTh9ThO/view?usp=sharing"
   },
   {
+   "title": "Bekhabar",
+   "cat": "Music Videos",
+   "url": "images/bekhabar.jpg",
+   "video": "https://www.youtube.com/watch?v=3_d84dtDVps"
+  },
+  {
+   "title": "Bill free",
+   "cat": "Video Editing",
+   "url": "images/bill-free.jpg",
+   "video": "https://drive.google.com/file/d/11lZ59gAs8Oe_j799hm7IRL05Q9Hrgh2U/view?usp=sharing"
+  },
+  {
    "title": "stable",
    "cat": "Influencer & Content Shoots",
    "url": "images/stable.jpg"
   },
   {
-   "title": "Metro",
-   "cat": "Influencer & Content Shoots",
-   "url": "images/metro.jpg"
-  },
-  {
-   "title": "Metro",
-   "cat": "Influencer & Content Shoots",
-   "url": "images/metro-2.jpg"
+   "title": "Cultural Program",
+   "cat": "Video Editing",
+   "url": "images/cultural-program.jpg",
+   "video": "https://drive.google.com/file/d/1QLxY7Mz1zx8SHvLnBdmBGesVLuA-CoRQ/view?usp=sharing"
   },
   {
    "title": "beardo",
    "cat": "Commercials & Ad Shoots",
    "url": "images/beardo.jpg"
+  },
+  {
+   "title": "Kaagaz",
+   "cat": "Music Videos",
+   "url": "images/kaagaz.jpg",
+   "video": "https://www.youtube.com/watch?v=ngqfbKcULTs"
+  },
+  {
+   "title": "Metro",
+   "cat": "Influencer & Content Shoots",
+   "url": "images/metro.jpg"
   },
   {
    "title": "Battle Ropes",
@@ -55,41 +79,54 @@
   {
    "title": "Clean UP",
    "cat": "Video Editing",
+   "url": "",
    "video": "https://www.instagram.com/reel/DTu2_FOjJxy/?utm_source=ig_web_copy_link&cplk=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
   },
   {
    "title": "Chinese Manja",
    "cat": "Video Editing",
+   "url": "",
    "video": "https://www.instagram.com/reel/DXKBNdLjO2G/?utm_source=ig_web_copy_link&mdxt=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
   },
   {
    "title": "Plastic Bag Free Day",
    "cat": "Video Editing",
+   "url": "",
    "video": "https://www.instagram.com/reel/DaUUAGvGI03/?utm_source=ig_web_copy_link&exln=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
+  },
+  {
+   "title": "Metro",
+   "cat": "Influencer & Content Shoots",
+   "url": "images/metro-2.jpg"
   },
   {
    "title": "Segregation",
    "cat": "Video Editing",
+   "url": "",
    "video": "https://www.instagram.com/reel/Dbf2Cb0Eo4q/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
   },
   {
    "title": "Compost",
    "cat": "Video Editing",
+   "url": "",
    "video": "https://www.instagram.com/reel/Dbz2oj1DOFf/?utm_source=ig_web_copy_link&obrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
   },
   {
    "title": "SUP",
    "cat": "Video Editing",
+   "url": "",
    "video": "https://www.instagram.com/reel/DcX50SMDxmU/?utm_source=ig_web_copy_link&cplk=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
   },
   {
    "title": "Engine off",
    "cat": "Video Editing",
+   "url": "",
    "video": "https://www.instagram.com/reel/Ddx3ROmFFZ8/?utm_source=ig_web_copy_link&rpxt=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
   },
   {
    "title": "E-waste",
    "cat": "Video Editing",
+   "url": "",
    "video": "https://www.instagram.com/reel/DeZQKkRgNyb/?utm_source=ig_web_copy_link&vrfl=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
   },
   {
@@ -105,18 +142,6 @@
    "video": "https://drive.google.com/file/d/1q8uUEzUhA6QEw0LXzg2pAom9AZHu7Sjt/view?usp=sharing"
   },
   {
-   "title": "Bill free",
-   "cat": "Video Editing",
-   "url": "images/bill-free.jpg",
-   "video": "https://drive.google.com/file/d/11lZ59gAs8Oe_j799hm7IRL05Q9Hrgh2U/view?usp=sharing"
-  },
-  {
-   "title": "Cultural Program",
-   "cat": "Video Editing",
-   "url": "images/cultural-program.jpg",
-   "video": "https://drive.google.com/file/d/1QLxY7Mz1zx8SHvLnBdmBGesVLuA-CoRQ/view?usp=sharing"
-  },
-  {
    "title": "Dubai is INSANE",
    "cat": "Video Editing",
    "url": "images/dubai-is-insane.jpg",
@@ -127,12 +152,6 @@
    "cat": "Video Editing",
    "url": "images/map-animation.jpg",
    "video": "https://drive.google.com/file/d/1p3xmxcpZcSh5X514v-yrpc2Govo1zIF_/view?usp=sharing"
-  },
-  {
-   "title": "Showreel",
-   "cat": "Video Editing",
-   "url": "images/showreel.jpg",
-   "video": "https://www.youtube.com/watch?v=BS3povOApTk"
   },
   {
    "title": "Off Record",
@@ -159,12 +178,6 @@
    "video": "https://www.youtube.com/watch?v=kDamV2edYNA"
   },
   {
-   "title": "Kaagaz",
-   "cat": "Music Videos",
-   "url": "images/kaagaz.jpg",
-   "video": "https://www.youtube.com/watch?v=ngqfbKcULTs"
-  },
-  {
    "title": "Double Down",
    "cat": "Music Videos",
    "url": "images/double-down.jpg",
@@ -175,12 +188,6 @@
    "cat": "Music Videos",
    "url": "images/bewafa-jaanejaan-2.jpg",
    "video": "https://www.youtube.com/watch?v=hWfjl4YckuQ"
-  },
-  {
-   "title": "Bekhabar",
-   "cat": "Music Videos",
-   "url": "images/bekhabar.jpg",
-   "video": "https://www.youtube.com/watch?v=3_d84dtDVps"
   }
  ],
  "reviews": [
@@ -210,5 +217,11 @@
   "contact": "images/section-contact.jpg"
  },
  "bts": [],
- "formEndpoint": ""
+ "formEndpoint": "",
+ "supabaseUrl": "",
+ "supabaseKey": "",
+ "videoReview": {
+  "url": "",
+  "poster": ""
+ }
 }

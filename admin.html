@@ -44,10 +44,16 @@ button.g{background:none;color:var(--cream);border:1px solid var(--mute)}button.
   <h2>Section images</h2><div class="card" id="il"></div>
 
   <h2>Enquiries &amp; new reviews</h2>
-  <div class="card"><small>Google Apps Script link (the web app URL ending in /exec)</small><input id="eu" placeholder="https://script.google.com/macros/s/.../exec">
-  <small>Secret key (the SECRET word in your script; kept only in this browser)</small><input id="ek" type="password">
+  <div class="card"><small>Supabase Project URL</small><input id="eu" placeholder="https://xxxxxxxx.supabase.co">
+  <small>Public key (the "anon" or "publishable" key, this goes on the website)</small><input id="ea" placeholder="eyJ... or sb_publishable_...">
+  <small>Your admin login email (the one you created in Supabase)</small><input id="em" type="email">
+  <small>Your admin password (not saved, type it each visit)</small><input id="ep" type="password">
   <button id="esave">Save and load</button> <span id="emsg" class="mono"></span></div>
   <div id="eq"></div>
+
+  <h2>Video reviews (16:9)</h2>
+  <div class="card"><small>Video link (YouTube, Vimeo, Google Drive or a direct .mp4 link)</small><input id="vu" placeholder="https://youtu.be/...">
+  <small>Cover image (optional, 16:9 works best)</small><div id="vp"></div><input id="vf" type="file" accept="image/*"> <button class="d" id="vx">Remove video</button></div>
 
   <h2>Behind the scenes (BTS)</h2>
   <div class="card"><div class="row"><input id="bt" placeholder="Caption (optional)"><input id="bv" placeholder="Video link (optional)"></div>
@@ -65,7 +71,7 @@ button.g{background:none;color:var(--cream);border:1px solid var(--mute)}button.
 
 <script>
 const CATS=["Music Videos","Commercials & Ad Shoots","Influencer & Content Shoots","Short Films","Video Editing","Social Media Management"];
-const CK=["whatsapp","phone","email","address","behance","vimeo","x","youtube","facebook"];
+const CK=["phone","email","address","behance","vimeo","x","youtube","facebook"];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS="bss_admin_v1";
@@ -94,9 +100,9 @@ async function connect(){
     if(r.status===404){const t=await gh("?ref="+encodeURIComponent(cfg.branch));if(!t.ok)throw new Error("Repository or branch not found. Check the username, repository name and branch.");data={contact:{},portfolio:[],reviews:[]};sha=null;}
     else if(!r.ok)throw new Error("GitHub replied with an error ("+r.status+").");
     else{const j=await r.json();sha=j.sha;data=JSON.parse(unb64(j.content));}
-    data.images=data.images||{about:"",contact:""};data.bts=data.bts||[];data.contact=data.contact||{};data.portfolio=data.portfolio||[];data.reviews=data.reviews||[];
+    data.images=data.images||{about:"",contact:""};data.bts=data.bts||[];data.videoReview=data.videoReview||{url:"",poster:""};data.contact=data.contact||{};data.portfolio=data.portfolio||[];data.reviews=data.reviews||[];
     localStorage.setItem(LS,JSON.stringify(cfg));
-    $("#login").hidden=true;$("#app").hidden=false;$("#bar").hidden=false;render();dirty(false);if(data.formEndpoint&&!ecfg.url){ecfg.url=data.formEndpoint;$("#eu").value=ecfg.url;}if(ecfg.url&&ecfg.key)loadEnq();
+    $("#login").hidden=true;$("#app").hidden=false;$("#bar").hidden=false;render();dirty(false);if(data.supabaseUrl&&!ecfg.url){ecfg.url=data.supabaseUrl;ecfg.anon=data.supabaseKey;$("#eu").value=ecfg.url;$("#ea").value=ecfg.anon;}
   }catch(e){m.textContent=e.message;}
 }
 $("#connect").onclick=connect;
@@ -109,7 +115,8 @@ function render(){
     <select data-i="${i}" data-k="cat">${CATS.concat(CATS.includes(p.cat)?[]:[p.cat]).map(c=>`<option ${c===p.cat?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
     <input data-i="${i}" data-k="video" value="${esc(p.video||"")}" placeholder="Video link (optional)">
     <small>Change thumbnail</small><input type="file" accept="image/*" data-f="${i}">
-    <div class="row"><button class="g" data-up="${i}">Move up</button><button class="g" data-dn="${i}">Move down</button><button class="d" data-del="${i}">Delete</button></div></div></div>`).join("")||'<p class="mono">No items yet.</p>';
+    <div class="row"><button class="g" data-top="${i}">★ Make first</button><button class="g" data-up="${i}">Move up</button><button class="g" data-dn="${i}">Move down</button><button class="d" data-del="${i}">Delete</button></div></div></div>`).join("")||'<p class="mono">No items yet.</p>';
+  $("#vu").value=data.videoReview.url||"";$("#vp").innerHTML=data.videoReview.poster?`<img src="${esc(pending[data.videoReview.poster]?pending[data.videoReview.poster].preview:data.videoReview.poster)}" style="width:240px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);display:block;margin:6px 0" alt="">`:"";
   $("#bl").innerHTML=data.bts.map((p,i)=>`<div class="card it">${p.url?`<img src="${esc(pending[p.url]?pending[p.url].preview:p.url)}" alt="">`:'<div class="ph"></div>'}<div><input data-bi="${i}" data-bk="title" value="${esc(p.title||"")}" placeholder="Caption"><input data-bi="${i}" data-bk="video" value="${esc(p.video||"")}" placeholder="Video link (optional)"><div class="row"><button class="g" data-bup="${i}">Move up</button><button class="g" data-bdn="${i}">Move down</button><button class="d" data-bdel="${i}">Delete</button></div></div></div>`).join("")||'<p class="mono">No BTS items yet.</p>';
   $("#il").innerHTML=[["about","About section image"],["contact","Start a project image"]].map(([k,l])=>{const u=data.images[k];return `<div style="margin-bottom:14px"><b>${l}</b><br>${u?`<img src="${esc(pending[u]?pending[u].preview:u)}" style="width:200px;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);display:block;margin:6px 0">`:'<small>Using the default studio photo</small><br>'}<input type="file" accept="image/*" data-im="${k}"> ${u?`<button class="d" data-imr="${k}">Use default</button>`:""}</div>`;}).join("");
   $("#rl").innerHTML=data.reviews.map((r,i)=>`<div class="card"><b>${esc(r.name)}</b> <span class="mono">${"\u2605".repeat(Math.max(1,Math.min(5,+r.rating||5)))}</span><p>${esc(r.text)}</p><button class="d" data-rdel="${i}">Delete</button></div>`).join("")||'<p class="mono">No reviews yet.</p>';
@@ -139,34 +146,47 @@ $("#pl").addEventListener("change",async e=>{const d=e.target.dataset;if(d.f===u
 $("#pl").addEventListener("click",e=>{const d=e.target.dataset,a=data.portfolio;
   if(d.del!==undefined&&confirm("Delete this portfolio item?")){a.splice(+d.del,1);render();dirty();}
   const mv=(i,n)=>{if(i+n<0||i+n>=a.length)return;[a[i],a[i+n]]=[a[i+n],a[i]];render();dirty();};
-  if(d.up!==undefined)mv(+d.up,-1);if(d.dn!==undefined)mv(+d.dn,1);});
+  if(d.top!==undefined&&+d.top>0){a.unshift(a.splice(+d.top,1)[0]);render();dirty();}if(d.up!==undefined)mv(+d.up,-1);if(d.dn!==undefined)mv(+d.dn,1);});
 $("#il").addEventListener("change",async e=>{const k=e.target.dataset.im;if(!k||!e.target.files[0])return;try{data.images[k]=await addImage(e.target.files[0],"section-"+k);render();dirty();}catch(err){flash(err.message);}});
 $("#il").addEventListener("click",e=>{const k=e.target.dataset.imr;if(k){data.images[k]="";render();dirty();}});
-const EK="bss_enq_v1";let ecfg={};try{ecfg=JSON.parse(localStorage.getItem(EK)||"{}");}catch(_){}
-let enq=[];
+const EK="bss_supa_v2";let ecfg={};try{ecfg=JSON.parse(localStorage.getItem(EK)||"{}");}catch(_){}
+let enq=[],stok="";
 const waNum=p=>{let d=String(p||"").replace(/\D/g,"");if(d.length===10)d="91"+d;else if(d.length===11&&d[0]==="0")d="91"+d.slice(1);return d;};
+const sbU=()=>ecfg.url.replace(/\/$/,"")+"/";
+const sbH=()=>({apikey:ecfg.anon,Authorization:"Bearer "+stok,"Content-Type":"application/json"});
 function renderEnq(){
   const when=t=>{try{return new Date(t).toLocaleString();}catch(_){return"";}};
   const enqs=enq.filter(r=>r.kind!=="review"),revs=enq.filter(r=>r.kind==="review");
   const card=r=>{const c=String(r.contact||""),phone=/^[+\d][\d\s-]{8,}$/.test(c.trim()),mail=/@/.test(c);
     return `<div class="card"><small>${esc(when(r.time))}</small><br><b>${esc(r.name)}</b> &middot; ${phone?`<a style="color:var(--amber)" href="tel:${esc(c.replace(/[^+\d]/g,""))}">${esc(c)}</a>`:mail?`<a style="color:var(--amber)" href="mailto:${esc(c)}">${esc(c)}</a>`:esc(c)}
     <p>${esc(r.service||"")}${r.date?" &middot; "+esc(String(r.date).slice(0,10)):""}<br>${esc(r.details||"")}</p>
-    ${phone?`<a class="mono" style="color:#25D366" target="_blank" rel="noopener" href="https://wa.me/${waNum(c)}">Reply on WhatsApp</a>`:""}</div>`;};
-  const rcard=(r,i)=>`<div class="card"><small>${esc(when(r.time))}</small><br><b>${esc(r.name)}</b> <span class="mono">${"\u2605".repeat(Math.max(1,Math.min(5,+r.rating||5)))}</span><p>${esc(r.details||"")}</p><button data-radd="${i}">Add to site reviews</button></div>`;
-  $("#eq").innerHTML='<h3>Start a project enquiries ('+enqs.length+')</h3>'+(enqs.map(card).join("")||'<p class="mono">No enquiries yet.</p>')+'<h3>Submitted reviews ('+revs.length+')</h3>'+(revs.map((r,i)=>rcard(r,enq.indexOf(r))).join("")||'<p class="mono">No submitted reviews.</p>');
+    ${phone?`<a class="mono" style="color:#25D366" target="_blank" rel="noopener" href="https://wa.me/${waNum(c)}">Reply on WhatsApp</a> &nbsp; `:""}<button class="d" data-edel="${esc(r.row)}">Delete</button></div>`;};
+  const rcard=(r,i)=>`<div class="card"><small>${esc(when(r.time))}</small><br><b>${esc(r.name)}</b> <span class="mono">${"\u2605".repeat(Math.max(1,Math.min(5,+r.rating||5)))}</span><p>${esc(r.details||"")}</p><button data-radd="${i}">Add to site reviews</button> <button class="d" data-edel="${esc(r.row)}">Delete</button></div>`;
+  $("#eq").innerHTML='<h3>Start a project enquiries ('+enqs.length+')</h3>'+(enqs.map(card).join("")||'<p class="mono">No enquiries yet.</p>')+'<h3>Submitted reviews ('+revs.length+')</h3>'+(revs.map(r=>rcard(r,enq.indexOf(r))).join("")||'<p class="mono">No submitted reviews.</p>');
 }
 async function loadEnq(){
-  const m=$("#emsg");if(!ecfg.url||!ecfg.key){m.textContent="Enter the link and the secret key.";return;}
+  const m=$("#emsg"),pw=$("#ep").value;
+  if(!ecfg.url||!ecfg.anon||!ecfg.email||!pw){m.textContent="Fill in the URL, public key, email and password.";return;}
   m.textContent="Loading...";
-  try{const r=await fetch(ecfg.url+(ecfg.url.includes("?")?"&":"?")+"key="+encodeURIComponent(ecfg.key));const j=await r.json();
-    if(!j.ok)throw new Error(j.error||"Access denied");enq=j.rows||[];renderEnq();m.textContent="Loaded "+enq.length+" messages.";}
-  catch(e){m.textContent="Could not load: "+(e.message||"check the link and the key");}
+  try{
+    const lr=await fetch(sbU()+"auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:ecfg.anon,"Content-Type":"application/json"},body:JSON.stringify({email:ecfg.email,password:pw})});
+    if(!lr.ok)throw new Error("Login failed. Check the email and password you created in Supabase.");
+    stok=(await lr.json()).access_token;
+    const r=await fetch(sbU()+"rest/v1/inbox?select=*&order=created_at.desc&limit=500",{headers:sbH()});
+    if(!r.ok)throw new Error("Could not read the inbox ("+r.status+"). Did you run the SQL file, with your admin email in it?");
+    enq=(await r.json()).map(x=>({row:x.id,time:x.created_at,kind:x.kind,name:x.name,contact:x.contact,service:x.service,date:x.date,details:x.details,rating:x.rating}));
+    renderEnq();m.textContent="Loaded "+enq.length+" messages.";
+  }catch(e){m.textContent=e.message||"Could not load.";}
 }
-$("#esave").onclick=()=>{ecfg={url:$("#eu").value.trim(),key:$("#ek").value.trim()};localStorage.setItem(EK,JSON.stringify(ecfg));
-  if(ecfg.url&&data.formEndpoint!==ecfg.url){data.formEndpoint=ecfg.url;dirty();}loadEnq();};
-$("#eq").addEventListener("click",e=>{const i=e.target.dataset.radd;if(i===undefined)return;const r=enq[+i];
-  data.reviews.unshift({name:r.name,rating:+r.rating||5,text:r.details||""});e.target.textContent="Added. Now click Save changes to site.";e.target.disabled=true;render();dirty();});
-if(ecfg.url){$("#eu").value=ecfg.url;$("#ek").value=ecfg.key||"";}
+$("#esave").onclick=()=>{ecfg={url:$("#eu").value.trim(),anon:$("#ea").value.trim(),email:$("#em").value.trim()};localStorage.setItem(EK,JSON.stringify(ecfg));
+  if(ecfg.url&&ecfg.anon&&(data.supabaseUrl!==ecfg.url||data.supabaseKey!==ecfg.anon)){data.supabaseUrl=ecfg.url;data.supabaseKey=ecfg.anon;dirty();}loadEnq();};
+$("#eq").addEventListener("click",async e=>{const d=e.target.dataset;
+  if(d.radd!==undefined){const r=enq[+d.radd];data.reviews.unshift({name:r.name,rating:+r.rating||5,text:r.details||""});e.target.textContent="Added. Now click Save changes to site.";e.target.disabled=true;render();dirty();}
+  if(d.edel!==undefined&&confirm("Delete this message?")){try{const r=await fetch(sbU()+"rest/v1/inbox?id=eq."+encodeURIComponent(d.edel),{method:"DELETE",headers:sbH()});if(!r.ok)throw 0;enq=enq.filter(x=>String(x.row)!==d.edel);renderEnq();}catch(_){$("#emsg").textContent="Could not delete.";}}});
+if(ecfg.url){$("#eu").value=ecfg.url;$("#ea").value=ecfg.anon||"";$("#em").value=ecfg.email||"";}
+$("#vu").addEventListener("input",e=>{data.videoReview.url=e.target.value.trim();dirty();});
+$("#vf").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{data.videoReview.poster=await addImage(f,"video-review");render();dirty();}catch(err){flash(err.message);}});
+$("#vx").onclick=()=>{data.videoReview={url:"",poster:""};render();dirty();};
 $("#badd").onclick=async()=>{const f=$("#bf").files[0];if(!f){flash("Choose a photo first.");return;}
   try{const it={title:$("#bt").value.trim(),url:await addImage(f,$("#bt").value||"bts")};const v=$("#bv").value.trim();if(v)it.video=v;
     data.bts.unshift(it);$("#bt").value="";$("#bv").value="";$("#bf").value="";render();dirty();}catch(err){flash(err.message);}};
@@ -184,7 +204,7 @@ $("#save").onclick=async()=>{
   const btn=$("#save");btn.disabled=true;
   try{
     for(const[path,img]of Object.entries(pending)){
-      if(!data.portfolio.some(p=>p.url===path)&&!Object.values(data.images||{}).includes(path)&&!data.bts.some(p=>p.url===path))continue;
+      if(!data.portfolio.some(p=>p.url===path)&&!Object.values(data.images||{}).includes(path)&&!data.bts.some(p=>p.url===path)&&data.videoReview.poster!==path)continue;
       flash("Uploading "+path+"...");
       const r=await gh(path,{method:"PUT",body:JSON.stringify({message:"Add image "+path,content:img.b64,branch:cfg.branch})});
       if(!r.ok)throw new Error("Image upload failed ("+r.status+").");

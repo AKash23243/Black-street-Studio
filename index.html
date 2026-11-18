@@ -87,6 +87,16 @@ section h2{line-height:1.05}
 .mqt>*{flex:0 0 300px}.mqt.cl>*{flex-basis:230px}
 @keyframes mq2{to{transform:translateX(calc(-50% - 9px))}}
 @media(prefers-reduced-motion:reduce){.mq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+.cbig{display:flex;align-items:baseline;gap:14px;margin-top:34px;flex-wrap:wrap}.cbig b span{font:inherit;letter-spacing:inherit;color:inherit}.cbig b{font:400 clamp(84px,15vw,170px)/0.9 'Bebas Neue',Impact,sans-serif;color:var(--amber);letter-spacing:.02em}.cbig span{font:20px 'Bebas Neue',Impact,sans-serif;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.cgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.cgrid .cn{display:flex;align-items:center;justify-content:center;min-height:64px;padding:12px 10px;font-size:17px;letter-spacing:.1em}.ybadge{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:10px 20px;border:1px solid var(--amber);border-radius:999px;font:15px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--cream,#f3ead9)}@media(max-width:560px){.cgrid{grid-template-columns:repeat(2,1fr)!important;gap:10px}.cgrid .cn{font-size:15px;min-height:56px}}.ybadge span{color:var(--amber);font-size:13px}@media(max-width:560px){.ybadge{font-size:12px;border-radius:18px}}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:16px}
+.cgrid.arm:not(.on) .cn{opacity:0;transform:translateY(16px)}.cgrid.on .cn{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),border-color .25s,color .25s}.cgrid.on:not(.done) .cn{transition-delay:calc(var(--i)*90ms),calc(var(--i)*90ms),0s,0s}.cgrid.on .cn:hover{transform:translateY(-3px)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.sgrid{grid-template-columns:1fr}}
+.sgrid .svc{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .35s}.sgrid .svc:hover{transform:perspective(800px) rotateX(3deg) translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.sgrid .svc::after{content:"Book this \2192";position:absolute;right:20px;bottom:14px;font:13px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);opacity:0;transform:translateY(8px);transition:.3s}.sgrid .svc:hover::after{opacity:1;transform:none}
+.sgrid:not(.all) .svc.x{display:none}
+.sgrid.arm:not(.on) .svc{opacity:0}.sgrid.on .svc{animation:rise .75s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*90ms)}.sgrid.all .svc.x{animation-delay:calc((var(--i) - 6)*90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(44px) scale(.96)}to{opacity:1;transform:none}}
 .mq.all{overflow:visible;-webkit-mask-image:none;mask-image:none}
 .mq.all .mqt{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));width:auto;animation:none;transform:none}
 .mq.all .mqt>*{flex:none}.mq.all .dup{display:none}
@@ -94,7 +104,29 @@ section h2{line-height:1.05}
 :root{--himg:url("images/hero.jpg")}
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:stretch}
 .sideimg{min-height:340px;border-radius:20px;border:1px solid var(--line);background:var(--himg) center/cover no-repeat}
-#imgContact{background-position:88% center}
+#imgAbout{background:none;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;overflow:visible;position:relative}
+#imgAbout::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(232,166,68,.14),transparent 62%);pointer-events:none}
+.lens{width:min(86%,400px);height:auto;filter:drop-shadow(0 22px 34px rgba(0,0,0,.6));position:relative}
+.lring{transform-origin:200px 200px;transform-box:view-box}#imgAbout:not(.sx) .lring{animation:lspin 40s linear infinite}
+.flare{animation:lflare 7s ease-in-out infinite}
+@keyframes lspin{to{transform:rotate(360deg)}}@keyframes lflare{0%{transform:translate(-30px,-10px);opacity:.1}45%{opacity:.9}100%{transform:translate(170px,70px);opacity:.1}}
+.lens-cap{font:15px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-align:center;position:relative}.lens-cap b{color:var(--amber);font-weight:400}
+@media(max-width:800px){#imgAbout{aspect-ratio:auto;min-height:340px}}
+@media(prefers-reduced-motion:reduce){.lring,.flare{animation:none!important}}
+#imgContact{background:none;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:70px 20px 28px;overflow:visible;position:relative}
+#imgContact::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(232,166,68,.16),transparent 60%);pointer-events:none}
+.clap{width:min(88%,440px);position:relative;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
+.clap-arm,.clap-bar{height:40px;border-radius:8px 8px 0 0;background:repeating-linear-gradient(115deg,#f3ead9 0 30px,#15100c 30px 60px);border:2px solid #f3ead9}
+.clap-arm{transform-origin:0 100%;transform:rotate(-26deg);position:relative;z-index:2;margin-bottom:-2px}
+.clap-bar{border-radius:0;background:repeating-linear-gradient(115deg,#15100c 0 30px,#f3ead9 30px 60px);margin-bottom:-2px}
+.clap-body{background:#15100c;border:2px solid #f3ead9;border-radius:0 0 10px 10px;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;font:14px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.clap-body div{border-bottom:1px solid rgba(243,234,217,.25);padding-bottom:6px}.clap-body b{display:block;font:400 26px 'Bebas Neue',Impact,sans-serif;letter-spacing:.08em;color:var(--amber);margin-top:2px}
+.clap-body .w{grid-column:1/-1}.clap-cap{font:15px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-align:center;position:relative}
+#imgContact:not(.sx) .clap-arm{animation:snap 3.8s cubic-bezier(.5,0,.3,1) infinite}#imgContact:not(.sx) .clap-body{animation:flash 3.8s linear infinite}
+@keyframes snap{0%,52%{transform:rotate(-26deg)}58%{transform:rotate(0)}61%{transform:rotate(-5deg)}64%,92%{transform:rotate(0)}100%{transform:rotate(-26deg)}}
+@keyframes flash{0%,56%{box-shadow:none}58%{box-shadow:0 0 50px 8px rgba(232,166,68,.55)}70%,100%{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){#imgContact .clap-arm,#imgContact .clap-body{animation:none!important}.clap-arm{transform:rotate(-8deg)}}
+@media(max-width:800px){#imgContact{aspect-ratio:auto;min-height:340px}}
 @media(max-width:800px){.split{grid-template-columns:1fr;gap:28px}.sideimg{min-height:0;aspect-ratio:16/10}}
 body{overflow-x:clip}
 .sideimg{transition:opacity 1.2s cubic-bezier(.65,0,.35,1),transform 1.2s cubic-bezier(.65,0,.35,1)}
@@ -119,11 +151,16 @@ body.bts .hero,body.bts .ticker,body.bts section:not(#btsS),body.bts #admin{disp
 #btsS h1{font-size:clamp(40px,6vw,72px);line-height:1.05;margin:8px 0 10px}
 #btsS .back{background:none;border:0;color:var(--amber);cursor:pointer;font:14px 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;padding:0 0 20px}
 .wa{display:inline-block;margin-top:10px;background:#25D366;color:#06140a!important;padding:12px 20px;font:15px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.vrev{margin-top:60px}.vrev h3{font-size:34px;margin:6px 0 16px}
+.vframe{position:relative;aspect-ratio:16/9;max-width:1000px;border-radius:20px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(135deg,#241a13,#120d0a) center/cover no-repeat}
+.vframe iframe,.vframe video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}.vph b{font:400 34px 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em}
+.vplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:rgba(14,11,9,.72);border:2px solid var(--amber);color:var(--amber);font-size:30px;display:flex;align-items:center;justify-content:center;padding-left:6px;text-decoration:none;transition:transform .25s}.vplay:hover{transform:translate(-50%,-50%) scale(1.08)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:640px){nav a{margin-left:12px}}
 </style></head><body>
 <div id="bar"></div>
-<nav><b class="logo"><img src="images/logo.png" alt="Black Street Studio"></b><div><a href="#services">Services</a><a href="#work">Work</a><a href="#clients">Clients</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#bts">BTS</a><a href="#contact">Book</a></div></nav>
+<nav><b class="logo"><img src="images/logo.png" alt="Black Street Studio"></b><div><a href="#about">About</a><a href="#work">Work</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#blog">Blog</a><a href="#bts">BTS</a><a href="#contact">Book</a></div></nav>
 
 <section class="hero" id="top">
 <div class="mono">Cinematic Production</div>
@@ -134,18 +171,37 @@ body.bts .hero,body.bts .ticker,body.bts section:not(#btsS),body.bts #admin{disp
 
 <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
 
-<section id="services"><div class="mono">What we do</div><h2 style="font-size:56px">Services</h2>
-<div class="mq" id="svcGrid"></div>
-<div style="text-align:center;margin-top:30px"><button class="btn ghost" id="svcToggle" type="button">See all services</button></div></section>
+<section id="about"><div class="split"><div><div class="mono">About</div><h2 style="font-size:56px">The Studio</h2>
+<p style="max-width:700px">Black Street Studio is a creative production agency with 5+ years of experience in cinematic filmmaking, photography, promotional videos, reels, and social media management.</p>
+<p style="max-width:700px">Our mission is to turn attention into action through powerful storytelling, creative visuals, and digital strategies that help brands grow.</p></div><div class="sideimg" id="imgAbout" role="img" aria-label="Animated camera lens: 5+ years behind the lens"><svg class="lens" viewBox="0 0 400 400" aria-hidden="true"><defs>
+<radialGradient id="lg" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#3b4a63"/><stop offset=".45" stop-color="#16202e"/><stop offset="1" stop-color="#06090e"/></radialGradient>
+<radialGradient id="fl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd58a" stop-opacity=".85"/><stop offset="1" stop-color="#e8a644" stop-opacity="0"/></radialGradient>
+<clipPath id="lc"><circle cx="200" cy="200" r="120"/></clipPath></defs>
+<circle cx="200" cy="200" r="190" fill="#17120d" stroke="#f3ead9" stroke-width="2"/>
+<g class="lring" stroke="#f3ead9" stroke-width="3" opacity=".55"><line x1="200" y1="22" x2="200" y2="40" transform="rotate(0 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(10 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(20 200 200)"/><line x1="200" y1="22" x2="200" y2="40" transform="rotate(30 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(40 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(50 200 200)"/><line x1="200" y1="22" x2="200" y2="40" transform="rotate(60 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(70 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(80 200 200)"/><line x1="200" y1="22" x2="200" y2="40" transform="rotate(90 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(100 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(110 200 200)"/><line x1="200" y1="22" x2="200" y2="40" transform="rotate(120 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(130 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(140 200 200)"/><line x1="200" y1="22" x2="200" y2="40" transform="rotate(150 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(160 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(170 200 200)"/><line x1="200" y1="22" x2="200" y2="40" transform="rotate(180 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(190 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(200 200 200)"/><line x1="200" y1="22" x2="200" y2="40" transform="rotate(210 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(220 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(230 200 200)"/><line x1="200" y1="22" x2="200" y2="40" transform="rotate(240 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(250 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(260 200 200)"/><line x1="200" y1="22" x2="200" y2="40" transform="rotate(270 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(280 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(290 200 200)"/><line x1="200" y1="22" x2="200" y2="40" transform="rotate(300 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(310 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(320 200 200)"/><line x1="200" y1="22" x2="200" y2="40" transform="rotate(330 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(340 200 200)"/><line x1="200" y1="22" x2="200" y2="34" transform="rotate(350 200 200)"/></g>
+<circle cx="200" cy="200" r="146" fill="#0c0907" stroke="#3a2e22" stroke-width="8"/>
+<circle cx="200" cy="200" r="120" fill="url(#lg)"/>
+<g clip-path="url(#lc)"><ellipse class="flare" cx="120" cy="170" rx="70" ry="22" fill="url(#fl)"/></g>
+<path d="M80,200a120,120 0 1,0 240,0a120,120 0 1,0 -240,0Z M299.8,241.3 L241.3,299.8 L158.7,299.8 L100.2,241.3 L100.2,158.7 L158.7,100.2 L241.3,100.2 L299.8,158.7Z" fill="#0b0806" fill-rule="evenodd" stroke="#e8a644" stroke-width="1.5" stroke-opacity=".7"><animate attributeName="d" dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".5 0 .5 1;.5 0 .5 1" values="M80,200a120,120 0 1,0 240,0a120,120 0 1,0 -240,0Z M299.8,241.3 L241.3,299.8 L158.7,299.8 L100.2,241.3 L100.2,158.7 L158.7,100.2 L241.3,100.2 L299.8,158.7Z;M80,200a120,120 0 1,0 240,0a120,120 0 1,0 -240,0Z M237.0,215.3 L215.3,237.0 L184.7,237.0 L163.0,215.3 L163.0,184.7 L184.7,163.0 L215.3,163.0 L237.0,184.7Z;M80,200a120,120 0 1,0 240,0a120,120 0 1,0 -240,0Z M299.8,241.3 L241.3,299.8 L158.7,299.8 L100.2,241.3 L100.2,158.7 L158.7,100.2 L241.3,100.2 L299.8,158.7Z"/></path>
+<ellipse cx="150" cy="140" rx="26" ry="14" fill="#fff" opacity=".14" transform="rotate(-35 150 140)"/>
+<circle cx="238" cy="246" r="6" fill="#e8a644" opacity=".5"/>
+<circle cx="200" cy="200" r="120" fill="none" stroke="#e8a644" stroke-width="2" opacity=".6"/></svg><div class="lens-cap"><b>5+</b> years behind the lens</div></div></div></section>
 
 <section id="work"><div class="mono">Portfolio</div><h2 style="font-size:56px">Selected Work</h2>
 <div class="chips" id="chips"></div><div class="grid" id="works"></div><div style="text-align:center;margin-top:30px"><button class="btn ghost" id="moreBtn" type="button" style="display:none">More</button></div><p class="empty" id="emptyW"></p></section>
 
-<section id="clients"><div class="mono">Our Clients</div><h2 style="font-size:56px">Trusted by 600+ Clients</h2>
-<p style="max-width:720px">From global brands to emerging businesses, we’ve partnered with 600+ clients across industries, creating impactful videos, compelling visuals, and engaging digital content.</p>
+<section id="clients"><div class="mono">Our Clients</div><h2 style="font-size:56px">Trusted by Creators with 5M+ Subscribers <span style="display:block;font-size:.5em;margin-top:8px;color:var(--mute);letter-spacing:.06em">and Brands Across Industries</span></h2>
+<p style="max-width:720px">From global brands to emerging businesses, we’ve partnered with clients across industries, creating impactful videos, compelling visuals, and engaging digital content.</p>
+<div class="cbig"><b><span id="cnt" data-to="600">600</span>+</b><span class="cl2">Clients served</span></div>
 <div class="mono" style="margin-top:34px">Featured Clients</div>
-<div class="mq"><div class="mqt cl" style="--d:36s"><div>Samsung</div><div>Sahu Group</div><div>Redink India</div><div>Astral Clothings</div><div>Zepcruit</div><div>Fx Retina</div><div>YogKulam</div><div>Shagun Weddings</div><div>Accidental Doctor</div><div>Bhavaya Kitchen</div><div>Samsung</div><div>Sahu Group</div><div>Redink India</div><div>Astral Clothings</div><div>Zepcruit</div><div>Fx Retina</div><div>YogKulam</div><div>Shagun Weddings</div><div>Accidental Doctor</div><div>Bhavaya Kitchen</div></div></div>
+<div class="cl cgrid" id="cgrid"><div class="cn" style="--i:0">Samsung</div><div class="cn" style="--i:1">Sahu Group</div><div class="cn" style="--i:2">Redink India</div><div class="cn" style="--i:3">Astral Clothings</div><div class="cn" style="--i:4">Zepcruit</div><div class="cn" style="--i:5">Fx Retina</div><div class="cn" style="--i:6">YogKulam</div><div class="cn" style="--i:7">Shagun Weddings</div><div class="cn" style="--i:8">Accidental Doctor</div><div class="cn" style="--i:9">Bhavaya Kitchen</div></div>
 <p style="color:var(--mute);font-style:italic;margin-top:40px">Every collaboration is another story brought to life by Black Street Studio.</p></section>
+
+<section id="services"><div class="mono">What we do</div><h2 style="font-size:56px">Services</h2>
+<div class="sgrid" id="svcGrid"></div>
+<div style="text-align:center;margin-top:30px"><button class="btn ghost" id="svcToggle" type="button">See all services</button></div><div class="vrev"><div class="mono">Video reviews</div><h3>Client Video Reviews</h3>
+<div class="vframe" id="vrFrame"><div class="vph"><span class="mono">Client video reviews</span><b>Video coming soon</b></div></div></div>
+</section>
 
 <section id="reviews"><div class="mono">Reviews</div><h2 style="font-size:56px">What Clients Say</h2>
 <div class="mq" id="rvGrid"></div><p class="empty" id="emptyR"></p>
@@ -153,10 +209,6 @@ body.bts .hero,body.bts .ticker,body.bts section:not(#btsS),body.bts #admin{disp
 <select name="rating" aria-label="Rating"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select>
 <textarea name="text" rows="3" placeholder="Share your experience with Black Street Studio" required maxlength="600"></textarea>
 <button class="btn" type="submit">Submit review</button><div class="msg" id="rmsg"></div></form></section>
-
-<section id="about"><div class="split"><div><div class="mono">About</div><h2 style="font-size:56px">The Studio</h2>
-<p style="max-width:700px">Black Street Studio is a creative production agency with 5+ years of experience in cinematic filmmaking, photography, promotional videos, reels, and social media management.</p>
-<p style="max-width:700px">Our mission is to turn attention into action through powerful storytelling, creative visuals, and digital strategies that help brands grow.</p></div><div class="sideimg" id="imgAbout" role="img" aria-label="Black Street Studio"></div></div></section>
 
 <section id="contact"><div class="split"><div><h2 style="font-size:56px">Start a project</h2>
 <form id="f">
@@ -166,7 +218,7 @@ body.bts .hero,body.bts .ticker,body.bts section:not(#btsS),body.bts #admin{disp
 <input name="date" type="date" aria-label="Preferred date">
 <textarea name="details" rows="4" placeholder="Tell us about your project" maxlength="1500"></textarea>
 <button class="btn" type="submit">Send enquiry</button><div class="msg" id="msg"></div>
-</form></div><div class="sideimg" id="imgContact" role="img" aria-label="Start a project"></div></div></section>
+</form></div><div class="sideimg" id="imgContact" role="img" aria-label="Animated film clapperboard: Start a project"><div class="clap"><div class="clap-arm" id="clapArm"></div><div class="clap-bar"></div><div class="clap-body"><div class="w">Prod. <b>Black Street Studio</b></div><div>Scene <b>1</b></div><div>Take <b id="take">1</b></div><div class="w">Director <b>You, with us</b></div></div></div><div class="clap-cap">Your story starts here</div></div></div></section>
 
 <section id="blogS"><button class="back" id="blogBack" type="button">← Back to home</button>
 <div id="blogList"><div class="mono">Blog</div><h1>Our Blog</h1>
@@ -382,7 +434,7 @@ body.bts .hero,body.bts .ticker,body.bts section:not(#btsS),body.bts #admin{disp
 
 <footer><div class="fg">
 <div><img class="flogo" src="images/logo.png" alt="Black Street Studio"><p class="ft">Turning Attention Into Action.</p></div>
-<div class="fn"><div class="mono">Navigate</div><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#bts">BTS</a><a href="#contact">Contact</a><a href="blog/video-production-company-lucknow/" style="text-transform:none;letter-spacing:.04em">Video Production in Lucknow</a></div>
+<div class="fn"><div class="mono">Navigate</div><a href="#about">About</a><a href="#work">Work</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#blog">Blog</a><a href="#bts">BTS</a><a href="#contact">Contact</a><a href="blog/video-production-company-lucknow/" style="text-transform:none;letter-spacing:.04em">Video Production in Lucknow</a></div>
 <div class="fn" id="fSoc"><div class="mono">Follow</div><a href="https://www.instagram.com/blackstreet.studio/" target="_blank" rel="noopener">Instagram</a></div>
 <div class="fn"><div class="mono">Get in touch</div><span id="fMail"></span><span id="fPhone"></span><span id="fAddr"></span><a class="fb" href="#contact">Start a project</a></div>
 </div><div class="mono cp">&copy; Black Street Studio</div></footer>
@@ -393,7 +445,7 @@ const CFG={
   // 1) Paste your Formspree form URL here (https://formspree.io), e.g. "https://formspree.io/f/abcdwxyz"
   FORM_ENDPOINT:"",
   // 2) Contact details shown in the Book / Enquire section
-  CONTACT:{whatsapp:"",phone:"06389720861",email:"agrahariakash453@gmail.com",address:"1st floor, 8/134, Sector 8, Ismailganj, Indira Nagar",behance:"",vimeo:"",x:"",youtube:"",facebook:""}, // social links are shown in the footer only when filled (full https:// URLs)
+  CONTACT:{phone:"06389720861",email:"agrahariakash453@gmail.com",address:"1st floor, 8/134, Sector 8, Ismailganj, Indira Nagar",behance:"",vimeo:"",x:"",youtube:"",facebook:""}, // social links are shown in the footer only when filled (full https:// URLs)
   //
   // 3) Portfolio items. Put images in an "images" folder, then add lines like:
   // {title:"Project name",cat:"Music Videos",url:"images/project1.jpg",video:"https://youtu.be/XXXXXXXXXXX"},  (video is optional: YouTube, Vimeo or any link)
@@ -600,8 +652,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let db=null,user=null,assets=null,items=CFG.PORTFOLIO.slice(),cat="All",showMore=false;
 
-{const h=SERVICES.map(([n,d])=>`<div class="svc" data-s="${esc(n)}"><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join("");const h2=h.replace(/class="svc"/g,'class="svc dup" aria-hidden="true"');$("#svcGrid").innerHTML=`<div class="mqt" style="--d:42s">${h}${h2}</div>`;
-  $("#svcToggle").addEventListener("click",()=>{const a=$("#svcGrid").classList.toggle("all");$("#svcToggle").textContent=a?"Slide services":"See all services";});}
+{$("#svcGrid").innerHTML=SERVICES.map(([n,d],i)=>`<div class="svc${i>=6?" x":""}" data-s="${esc(n)}" style="--i:${i}"><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join("");
+  const tg=$("#svcToggle");if(SERVICES.length<=6)tg.style.display="none";
+  tg.addEventListener("click",()=>{const a=$("#svcGrid").classList.toggle("all");tg.textContent=a?"Show fewer":"See all services";});}
 const opts=SERVICES.map(s=>`<option>${esc(s[0])}</option>`).join("");
 $("#svcSel").innerHTML=`<option value="">Service needed</option>`+opts+`<option>Other</option>`;
 document.addEventListener("click",e=>{const s=e.target.closest(".svc");if(s){$("#svcSel").value=s.dataset.s;location.hash="contact";}});
@@ -628,7 +681,7 @@ $("#moreBtn").addEventListener("click",()=>{showMore=!showMore;renderWork();});
 
 const stars=n=>{n=Math.max(1,Math.min(5,Math.round(+n)||5));return "\u2605".repeat(n)+"\u2606".repeat(5-n);};
 let imgs={};
-function applyImgs(i){[["about","About"],["contact","Contact"]].forEach(([k,n])=>{const el=$("#img"+n);if(!el)return;const u=i&&i[k];el.style.backgroundImage=u?`url("${String(u).replace(/"/g,"%22")}")`:"";});}
+function applyImgs(i){[].forEach(([k,n])=>{const el=$("#img"+n);if(!el)return;const u=i&&i[k];el.style.backgroundImage=u?`url("${String(u).replace(/"/g,"%22")}")`:"";});}
 function renderRev(){const a=CFG.REVIEWS;{const cards=a.map(r=>`<div class="rcard"><div class="st">${stars(r.rating)}</div><p>${esc(r.text)}</p><div class="mono">${esc(r.name)}</div></div>`).join("");
   if(!a.length)$("#rvGrid").innerHTML="";
   else{const rep=Math.max(1,Math.ceil(1600/(a.length*358))),half=cards.repeat(rep),dur=Math.max(25,Math.round(a.length*rep*358/55));
@@ -646,25 +699,29 @@ fetch("data.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(!d)retu
   if(Array.isArray(d.reviews)){CFG.REVIEWS=d.reviews;renderRev();}
   if(Array.isArray(d.bts)){bts=d.bts;renderBts();}
   if(d.formEndpoint)CFG.FORM_ENDPOINT=d.formEndpoint;
+  if(d.videoReview){vr=d.videoReview;renderVr();}
+  if(d.supabaseUrl&&d.supabaseKey){CFG.SUPABASE_URL=d.supabaseUrl;CFG.SUPABASE_KEY=d.supabaseKey;}
   if(d.contact){Object.assign(CFG.CONTACT,d.contact);fillContact();}
   if(d.images)applyImgs(d.images);
 }).catch(()=>{});
+const sbHdr=k=>({apikey:k,...(String(k).startsWith("eyJ")?{Authorization:"Bearer "+k}:{})});
 async function send(payload){
+  if(CFG.SUPABASE_URL&&CFG.SUPABASE_KEY){
+    const row={kind:/review/i.test(payload._subject||"")?"review":"enquiry",name:payload.name||"",contact:payload.contact||"",service:payload.service||"",date:payload.date||"",details:payload.details||payload.text||"",rating:payload.rating?+payload.rating:null};
+    const r=await fetch(CFG.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/inbox",{method:"POST",headers:{...sbHdr(CFG.SUPABASE_KEY),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
+    if(!r.ok)throw 0;return;
+  }
   const u=CFG.FORM_ENDPOINT;if(!u)throw 0;
   if(/script\.google\.com/.test(u)){await fetch(u,{method:"POST",mode:"no-cors",body:JSON.stringify(payload)});return;}
   const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)});
   if(!r.ok)throw 0;
 }
-function waDigits(p){let d=String(p||"").replace(/\D/g,"");if(d.length===10)d="91"+d;else if(d.length===11&&d[0]==="0")d="91"+d.slice(1);return d;}
-function waLink(fd,num){const t=`Hello Black Street Studio, I would like to start a project.\nName: ${fd.name}\nContact: ${fd.contact}\nService: ${fd.service||"-"}\nPreferred date: ${fd.date||"-"}\nDetails: ${fd.details||"-"}`;return "https://wa.me/"+num+"?text="+encodeURIComponent(t);}
 $("#f").addEventListener("submit",async e=>{
-  e.preventDefault();const fd=Object.fromEntries(new FormData(e.target)),m=$("#msg");
-  const url=waLink(fd,waDigits(CFG.CONTACT.whatsapp||CFG.CONTACT.phone)||"916389720861");
-  const w=window.open(url,"_blank");
-  const btn=`<a class="wa" href="${esc(url)}" target="_blank" rel="noopener">Send on WhatsApp</a>`;
-  m.innerHTML=w?`Thank you! WhatsApp is opening with your enquiry. Tap Send there to deliver it.<br>Did it not open? ${btn}`:`Your enquiry is ready. Tap the button to send it to us on WhatsApp:<br>${btn}`;
-  try{await send({_subject:"New enquiry - Black Street Studio",...fd});}catch(_){}
-  e.target.reset();
+  e.preventDefault();const fd=Object.fromEntries(new FormData(e.target)),m=$("#msg"),btn=e.target.querySelector("button[type=submit]");
+  btn.disabled=true;m.textContent="Sending...";
+  try{await send({_subject:"New enquiry - Black Street Studio",...fd});m.textContent="Thank you! We have received your enquiry and will contact you soon.";e.target.reset();}
+  catch(_){const c=CFG.CONTACT,w=[c.phone,c.email].filter(Boolean).join(" or ");m.textContent="Sorry, we could not send your enquiry right now. Please contact us"+(w?" on "+w:"")+" or message @blackstreet.studio on Instagram.";}
+  btn.disabled=false;
 });
 $("#rf").addEventListener("submit",async e=>{
   e.preventDefault();const fd=Object.fromEntries(new FormData(e.target)),m=$("#rmsg");
@@ -679,6 +736,13 @@ if(!RM){
   const arm=()=>document.querySelectorAll("section:not(.hero) .mono,section h2,section p,.tile,.chips,#f,#rf,.rcard").forEach((el,i)=>{if(el.dataset.a||el.closest(".mq"))return;el.dataset.a=1;el.classList.add("rv");el.style.transitionDelay=(i%6)*80+"ms";io.observe(el);});
   arm();const mo=new MutationObserver(arm);mo.observe($("#works"),{childList:true});mo.observe($("#rvGrid"),{childList:true});
 }
+{const sg=$("#svcGrid"),cg=$("#cgrid"),cnt=$("#cnt");
+  const count=()=>{if(!cnt)return;const to=+cnt.dataset.to||600,t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/1600);cnt.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st);};requestAnimationFrame(st);};
+  if(RM){}else{if(sg)sg.classList.add("arm");if(cg)cg.classList.add("arm");if(cnt)cnt.textContent="0";
+    const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add("on");io2.unobserve(el);if(el===cg){count();setTimeout(()=>el.classList.add("done"),2400);}}),{threshold:.15});
+    [sg,cg].forEach(el=>el&&io2.observe(el));}}
+{const ca=$("#clapArm"),tk=$("#take");if(ca&&tk){let n=1;ca.addEventListener("animationiteration",()=>{n=n%9+1;tk.textContent=n;});}}
+if(RM)document.querySelectorAll("#imgAbout animate").forEach(a=>a.remove());
 const bar=$("#bar");
 addEventListener("scroll",()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight;bar.style.width=(m>0?scrollY/m*100:0)+"%";},{passive:true});
 function setView(v){const bl=v==="blog"||v===true;document.body.classList.toggle("blog",bl);document.body.classList.toggle("bts",v==="bts");scrollTo(0,0);if(bl)showPost(null);}
@@ -711,4 +775,16 @@ $("#btsGrid").addEventListener("click",e=>{const t=e.target.closest(".tile");if(
 $("#btsBack").addEventListener("click",()=>setView(false));
 renderBts();
 if(location.hash==="#bts")setView("bts");
+let vr={url:"",poster:""};const EMBED_OK=true;
+function vrEmbed(v){let m;
+  if(m=v.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/))return{t:"i",u:"https://www.youtube.com/embed/"+m[1]+"?autoplay=1&rel=0"};
+  if(m=v.match(/vimeo\.com\/(?:video\/)?(\d+)/))return{t:"i",u:"https://player.vimeo.com/video/"+m[1]+"?autoplay=1"};
+  if(m=v.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return{t:"i",u:"https://drive.google.com/file/d/"+m[1]+"/preview"};
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(v))return{t:"v",u:v};return null;}
+function renderVr(){const f=$("#vrFrame");if(!f)return;const ok=/^https?:\/\//i.test(vr.url||"");
+  f.style.backgroundImage=vr.poster?`url("${String(vr.poster).replace(/"/g,"%22")}")`:"";
+  f.innerHTML=ok?`<a class="vplay" href="${esc(vr.url)}" target="_blank" rel="noopener" aria-label="Play client video reviews">&#9658;</a>`:'<div class="vph"><span class="mono">Client video reviews</span><b>Video coming soon</b></div>';}
+$("#vrFrame").addEventListener("click",e=>{const a=e.target.closest(".vplay");if(!a||!EMBED_OK)return;const em=vrEmbed(vr.url);if(!em)return;e.preventDefault();
+  $("#vrFrame").innerHTML=em.t==="i"?`<iframe src="${esc(em.u)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<video src="${esc(em.u)}" controls autoplay playsinline></video>`;});
+renderVr();
 </script></body></html>
