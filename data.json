@@ -218,8 +218,8 @@
  },
  "bts": [],
  "formEndpoint": "",
- "supabaseUrl": "",
- "supabaseKey": "",
+ "supabaseUrl": "https://tfrasyvzoopzmlbsbmag.supabase.co",
+ "supabaseKey": "sb_publishable_rNIvAqMgGClOJRGgCymINA_3cRMmvoa",
  "videoReview": {
   "url": "",
   "poster": ""

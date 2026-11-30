@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inbox | Black Street Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0e0b09;--card:#18130f;--cream:#f3e9d2;--amber:#e8a33d;--brick:#9c3b26;--mute:#a89c85;--line:#2e2620}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.5 Georgia,serif;padding:24px 5vw 60px;max-width:760px;margin:auto}
+h1,h3{font-family:Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.05em}h1{font-size:40px;color:var(--amber);margin:26px 0 8px}h3{font-size:24px;margin:30px 0 6px}
+.mono,small{font-family:'Courier New',monospace;color:var(--mute);font-size:13px}
+input[type=email],input[type=password]{width:100%;background:var(--card);border:1px solid var(--line);color:var(--cream);padding:12px;font:16px Georgia,serif;margin:4px 0 12px}
+button{background:var(--amber);color:#1a1207;border:0;padding:11px 20px;font:14px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+button.g{background:none;color:var(--cream);border:1px solid var(--mute)}button.d{background:none;color:#e0705a;border:1px solid var(--brick);padding:8px 14px}
+.card{background:var(--card);border:1px solid var(--line);padding:16px;margin:12px 0}
+.card a{color:var(--amber)}.card p{margin:8px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.new{color:#1a1207;background:var(--amber);font:11px 'Courier New',monospace;padding:2px 7px;margin-left:8px;letter-spacing:.1em}
+label.chk{display:flex;gap:8px;align-items:center;font:13px 'Courier New',monospace;color:var(--mute);margin:0 0 14px}label.chk input{width:auto;margin:0}
+#msg{color:var(--amber);font:14px 'Courier New',monospace;margin-left:8px}
+</style></head><body>
+<h1>Inbox</h1>
+<p class="mono">Black Street Studio. Enquiries and reviews sent from your website.</p>
+
+<div id="login" class="card" hidden>
+  <small>Admin email</small><input id="em" type="email" autocomplete="username" placeholder="you@example.com">
+  <small>Password</small><input id="pw" type="password" autocomplete="current-password">
+  <label class="chk"><input type="checkbox" id="rem" checked> Remember me on this device</label>
+  <button id="go">Log in</button><span id="msg"></span>
+</div>
+
+<div id="app" hidden>
+  <div class="top"><span class="mono" id="stat"></span><span><button class="g" id="ref">Refresh</button> <button class="g" id="out">Log out</button></span></div>
+  <div id="list"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),K="bss_inbox_v1";
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cfg={},tok="",timer=null,rows=[];
+const saved=()=>{try{return JSON.parse(localStorage.getItem(K)||"{}");}catch(_){return{};}};
+const wa=p=>{let d=String(p||"").replace(/\D/g,"");if(d.length===10)d="91"+d;else if(d.length===11&&d[0]==="0")d="91"+d.slice(1);return d;};
+const base=()=>String(cfg.url).trim().replace(/\/+$/,"");
+const hdr=()=>({apikey:cfg.key,Authorization:"Bearer "+tok,"Content-Type":"application/json"});
+function show(m){$("#msg").textContent=m||"";}
+async function loadCfg(){
+  try{const r=await fetch("data.json?v="+Date.now());const d=await r.json();cfg={url:d.supabaseUrl||"",key:d.supabaseKey||""};}catch(_){cfg={url:"",key:""};}
+  return !!(cfg.url&&cfg.key);
+}
+async function login(email,pw,auto){
+  show("Logging in...");
+  try{
+    const r=await fetch(base()+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:cfg.key,"Content-Type":"application/json"},body:JSON.stringify({email,password:pw})});
+    if(!r.ok)throw new Error("Wrong email or password.");
+    tok=(await r.json()).access_token;
+    try{if($("#rem").checked)localStorage.setItem(K,JSON.stringify({email,pw}));else localStorage.removeItem(K);}catch(_){}
+    $("#login").hidden=true;$("#app").hidden=false;show("");
+    await fetchRows();clearInterval(timer);timer=setInterval(()=>fetchRows(true),60000);
+  }catch(e){
+    $("#app").hidden=true;$("#login").hidden=false;
+    show(/Failed to fetch|NetworkError|Load failed/i.test(e.message)?"Cannot reach the inbox. Check your internet.":e.message);
+    if(auto){try{localStorage.removeItem(K);}catch(_){}}
+  }
+}
+async function fetchRows(quiet){
+  try{
+    const r=await fetch(base()+"/rest/v1/inbox?select=*&order=created_at.desc&limit=500",{headers:hdr()});
+    if(r.status===401){const s=saved();if(s.email&&s.pw){return login(s.email,s.pw,true);}throw new Error("Session ended, log in again.");}
+    if(!r.ok)throw new Error("Could not read the inbox ("+r.status+").");
+    rows=await r.json();render();
+  }catch(e){if(!quiet){$("#list").innerHTML='<div class="card">'+esc(e.message)+'</div>';}}
+}
+function when(t){try{return new Date(t).toLocaleString([], {day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}catch(_){return"";}}
+function render(){
+  const seen=+(localStorage.getItem(K+"_seen")||0);
+  const enq=rows.filter(r=>r.kind!=="review"),rev=rows.filter(r=>r.kind==="review");
+  const fresh=r=>new Date(r.created_at).getTime()>seen;
+  const nNew=rows.filter(fresh).length;
+  $("#stat").textContent=enq.length+" enquiries, "+rev.length+" reviews"+(nNew?" - "+nNew+" new":"");
+  const card=r=>{const c=String(r.contact||"").trim(),phone=/^[+\d][\d\s-]{8,}$/.test(c),mail=/@/.test(c);
+    const link=phone?`<a href="tel:${esc(c.replace(/[^+\d]/g,""))}">${esc(c)}</a>`:mail?`<a href="mailto:${esc(c)}">${esc(c)}</a>`:esc(c);
+    return `<div class="card"><small>${esc(when(r.created_at))}</small>${fresh(r)?'<span class="new">NEW</span>':""}<p><b>${esc(r.name)}</b> &middot; ${link}</p>
+    ${r.kind==="review"?`<p class="mono">${"★".repeat(Math.max(1,Math.min(5,+r.rating||5)))}</p>`:`<p class="mono">${esc(r.service||"")}${r.date?" &middot; "+esc(String(r.date).slice(0,10)):""}</p>`}
+    <p>${esc(r.details||"")}</p>
+    ${phone?`<a class="mono" style="color:#25D366" target="_blank" rel="noopener" href="https://wa.me/${wa(c)}">Reply on WhatsApp</a> &nbsp; `:""}<button class="d" data-del="${esc(r.id)}">Delete</button></div>`;};
+  $("#list").innerHTML='<h3>Start a project enquiries ('+enq.length+')</h3>'+(enq.map(card).join("")||'<p class="mono">No enquiries yet.</p>')+'<h3>Submitted reviews ('+rev.length+')</h3>'+(rev.map(card).join("")||'<p class="mono">No reviews yet.</p>')+(rev.length?'<p class="mono">To show a review on the website, open admin.html and use "Add to site reviews".</p>':"");
+  try{localStorage.setItem(K+"_seen",String(Date.now()));}catch(_){}
+  document.title=(nNew?"("+nNew+") ":"")+"Inbox | Black Street Studio";
+}
+$("#list").addEventListener("click",async e=>{const id=e.target.dataset.del;if(!id||!confirm("Delete this message?"))return;
+  try{const r=await fetch(base()+"/rest/v1/inbox?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:hdr()});if(!r.ok)throw 0;rows=rows.filter(x=>String(x.id)!==id);render();}catch(_){alert("Could not delete.");}});
+$("#go").onclick=()=>{const e=$("#em").value.trim(),p=$("#pw").value;if(!e||!p){show("Enter your email and password.");return;}login(e,p,false);};
+$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click();});
+$("#ref").onclick=()=>fetchRows();
+$("#out").onclick=()=>{try{localStorage.removeItem(K);}catch(_){}clearInterval(timer);tok="";$("#app").hidden=true;$("#login").hidden=false;$("#pw").value="";show("Logged out.");};
+(async()=>{
+  if(!(await loadCfg())){$("#login").hidden=false;$("#go").disabled=true;show("The website is not connected to the inbox yet. Open admin.html, Save and load, then Save changes to site.");return;}
+  const s=saved();if(s.email)$("#em").value=s.email;
+  if(s.email&&s.pw){$("#pw").value=s.pw;login(s.email,s.pw,true);}else $("#login").hidden=false;
+})();
+</script></body></html>
