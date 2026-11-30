@@ -267,7 +267,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")finish(true)
 <input name="name" placeholder="Your name" required maxlength="80">
 <input name="contact" placeholder="Phone or email" required maxlength="120">
 <select name="service" id="svcSel"></select>
-<input name="date" type="date" aria-label="Preferred date">
+<input name="date" type="date" aria-label="Preferred date"><script>(function(){var i=document.currentScript.previousElementSibling,d=new Date(),p=function(n){return(n<10?"0":"")+n};i.min=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());})();</script>
 <textarea name="details" rows="4" placeholder="Tell us about your project" maxlength="1500"></textarea>
 <button class="btn" type="submit">Send enquiry</button><div class="msg" id="msg"></div>
 </form></div><div class="sideimg" id="imgContact" role="img" aria-label="Animated film clapperboard: Start a project"><div class="clap"><div class="clap-arm" id="clapArm"></div><div class="clap-bar"></div><div class="clap-body"><div class="w">Prod. <b>Black Street Studio</b></div><div>Scene <b>1</b></div><div>Take <b id="take">1</b></div><div class="w">Director <b>You, with us</b></div></div></div><div class="clap-cap">Your story starts here</div></div></div></section>
